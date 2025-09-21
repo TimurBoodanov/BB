@@ -1,0 +1,2315 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bookaboom - Напечатайте книгу без посредников</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        /* Изолирующий контейнер для предотвращения конфликтов */
+        #bookaboom-isolated-container {
+            all: initial;
+            display: block;
+            color: #fff;
+            min-height: 100vh;
+    
+            overflow-x: hidden;
+            padding: 20px;
+            position: relative;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+            box-sizing: border-box !important;
+        }
+        
+        #bookaboom-isolated-container * {
+            box-sizing: border-box !important;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+        }
+
+        #bookaboom-isolated-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://optim.tildacdn.com/tild3431-6463-4734-a634-386238383732/-/resize/320x/-/format/webp/77c5a966c79ddee95e0a.jpg.webp') no-repeat center center;
+            z-index: -2;
+        }
+
+        /* Медиа-запрос для скрытия фонового изображения на мобильных */
+        @media (max-width: 768px) {
+            #bookaboom-isolated-container::before {
+                background: none;
+                filter: none;
+            }
+        }
+
+        /* Контейнер с эффектом стеклянного морфизма */
+        #bookaboom-isolated-container .glass-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            margin: 0 auto;
+            max-width: 1400px;
+            animation: bookaboom-fadeIn 1s ease-out;
+            margin-bottom: 60px;
+        }
+
+        /* Анимированная градиентная полоса */
+        #bookaboom-isolated-container .gradient-bar {
+            height: 6px;
+            width: 100%;
+            background: linear-gradient(90deg, #1f58ff, #3a86ff, #1f58ff);
+            background-size: 200% 100%;
+            border-radius: 10px;
+            animation: bookaboom-gradientMove 3s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        /* Шапка сайта */
+        #bookaboom-isolated-container .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            flex-wrap: wrap;
+        }
+
+        #bookaboom-isolated-container .logo img {
+            height: 50px;
+            transition: transform 0.3s ease;
+        }
+
+        #bookaboom-isolated-container .logo img:hover {
+            transform: scale(1.05);
+        }
+
+        #bookaboom-isolated-container .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+            margin: 0 20px;
+        }
+
+        #bookaboom-isolated-container .nav-menu li a {
+            color: #000;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 8px 12px;
+            border-radius: 10px;
+        }
+
+        #bookaboom-isolated-container .nav-menu li a:hover {
+            background: rgba(31, 88, 255, 0.08);
+            transform: translateY(-2px);
+        }
+
+        #bookaboom-isolated-container .contact-info {
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        #bookaboom-isolated-container .contact-info p {
+            margin: 3px 0;
+            font-size: 14px;
+            color: #000;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        #bookaboom-isolated-container .online-indicator {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: #4CAF50;
+            border-radius: 50%;
+            margin-right: 8px;
+            flex-shrink: 0;
+        }
+
+        #bookaboom-isolated-container .author-btn {
+            background: linear-gradient(90deg, #1f58ff, #3a86ff);
+            color: white !important;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(31, 88, 255, 0.4);
+        }
+
+        #bookaboom-isolated-container .author-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(31, 88, 255, 0.6);
+        }
+
+        /* Основной контент */
+        #bookaboom-isolated-container .hero-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        #bookaboom-isolated-container .hero-content {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+            animation: bookaboom-slideInLeft 1s ease-out;
+        }
+
+        /* ОБНОВЛЕННЫЙ СТИЛЬ ДЛЯ ЗАГОЛОВКА H1 */
+        #bookaboom-isolated-container .hero-content h1 {
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            background: linear-gradient(135deg, #1f58ff 0%, #3a86ff 50%, #1f58ff 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 10px rgba(31, 88, 255, 0.2);
+            position: relative;
+            padding-bottom: 15px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        
+        #bookaboom-isolated-container .hero-content h1::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #1f58ff, #3a86ff);
+            border-radius: 2px;
+        }
+        
+        #bookaboom-isolated-container .hero-content p {
+            font-size: 1.2rem;
+            color: #333;
+            margin-top: 20px;
+            max-width: 90%;
+            line-height: 1.6;
+        }
+
+        #bookaboom-isolated-container .book-image {
+            flex: 1;
+            text-align: center;
+            min-width: 350px;
+            animation: bookaboom-slideInRight 1s ease-out;
+        }
+
+        #bookaboom-isolated-container .book-image img {
+            max-width: 100%;
+            height: auto;
+            max-height: 450px;
+            transition: transform 0.5s ease;
+        }
+
+        /* Секция преимуществ */
+        #bookaboom-isolated-container .benefits {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 30px;
+            padding: 40px 0;
+        }
+
+        #bookaboom-isolated-container .benefit-card {
+            background: rgba(31, 88, 255, 0.08);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            width: 300px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: bookaboom-fadeInUp 1s ease-out;
+            animation-fill-mode: both;
+        }
+
+        #bookaboom-isolated-container .benefit-card:nth-child(1) {
+            animation-delay: 0.2s;
+        }
+
+        #bookaboom-isolated-container .benefit-card:nth-child(2) {
+            animation-delay: 0.4s;
+        }
+
+        #bookaboom-isolated-container .benefit-card:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        #bookaboom-isolated-container .benefit-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        #bookaboom-isolated-container .benefit-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #fff;
+            background: linear-gradient(135deg, #1f58ff, #3a86ff);
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+        }
+
+        #bookaboom-isolated-container .benefit-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: #000;
+        }
+
+        #bookaboom-isolated-container .benefit-card p {
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #000;
+        }
+
+        /* Гамбургер меню */
+        #bookaboom-isolated-container .menu-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: space-around;
+            width: 30px;
+            height: 25px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            z-index: 10;
+        }
+
+        #bookaboom-isolated-container .menu-toggle span {
+            width: 100%;
+            height: 3px;
+            background: #000;
+            border-radius: 5px;
+            transition: all 0.3s linear;
+            position: relative;
+            transform-origin: center;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 1200px) {
+            #bookaboom-isolated-container .hero-content h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            #bookaboom-isolated-container .hero-section {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            #bookaboom-isolated-container .hero-content, #bookaboom-isolated-container .book-image {
+                width: 100%;
+            }
+            
+            #bookaboom-isolated-container .hero-content h1 {
+                text-align: center;
+            }
+            
+            #bookaboom-isolated-container .hero-content h1::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            #bookaboom-isolated-container .hero-content p {
+                text-align: center;
+                margin: 20px auto;
+            }
+            
+            #bookaboom-isolated-container .nav-menu {
+                margin: 15px 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            #bookaboom-isolated-container .header {
+                flex-direction: row;
+                justify-content: space-between;
+                text-align: center;
+                position: relative;
+            }
+            
+            #bookaboom-isolated-container .menu-toggle {
+                display: flex;
+            }
+            
+            #bookaboom-isolated-container .nav-menu {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                gap: 0;
+                margin: 0;
+                background: rgba(255, 255, 255, 0.95);
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+                border-radius: 10px;
+                overflow: hidden;
+                max-height: 0;
+                transition: max-height 0.3s ease-out;
+                z-index: 9;
+            }
+            
+            #bookaboom-isolated-container .nav-menu.active {
+                max-height: 500px;
+            }
+            
+            #bookaboom-isolated-container .nav-menu li {
+                width: 100%;
+                text-align: center;
+            }
+            
+            #bookaboom-isolated-container .nav-menu li a {
+                display: block;
+                padding: 15px;
+                color: #000;
+                border-radius: 0;
+                border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            }
+            
+            #bookaboom-isolated-container .nav-menu li:last-child a {
+                border-bottom: none;
+            }
+            
+            #bookaboom-isolated-container .contact-info {
+                display: none;
+            }
+            
+            #bookaboom-isolated-container .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            
+            #bookaboom-isolated-container .hero-content p {
+                font-size: 1.1rem;
+            }
+            
+            #bookaboom-isolated-container .benefits {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            #bookaboom-isolated-container .hero-content h1 {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (min-width: 769px) {
+            #bookaboom-isolated-container .nav-menu {
+                display: flex !important;
+            }
+        }
+
+        @media (min-width: 1600px) {
+            #bookaboom-isolated-container .glass-container {
+                max-width: 1500px;
+            }
+            
+            #bookaboom-isolated-container .hero-content h1 {
+                font-size: 3.5rem;
+            }
+        }
+
+        @media (min-width: 1920px) {
+            #bookaboom-isolated-container .glass-container {
+                max-width: 1800px;
+            }
+            
+            #bookaboom-isolated-container .hero-content h1 {
+                font-size: 4rem;
+            }
+        }
+
+        @media (min-width: 2560px) {
+            #bookaboom-isolated-container .glass-container {
+                max-width: 2200px;
+            }
+            
+            #bookaboom-isolated-container .hero-content h1 {
+                font-size: 4.5rem;
+            }
+            
+            #bookaboom-isolated-container .benefit-card {
+                width: 400px;
+                padding: 40px;
+            }
+            
+            #bookaboom-isolated-container .benefit-icon {
+                font-size: 3.5rem;
+                width: 100px;
+                height: 100px;
+            }
+        }
+
+        /* Анимации с уникальными именами */
+        @keyframes bookaboom-gradientMove {
+            0% {
+                background-position: 0% 50%;
+            }
+            100% {
+                background-position: 200% 50%;
+            }
+        }
+
+        @keyframes bookaboom-fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes bookaboom-slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes bookaboom-slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes bookaboom-fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+<style>
+html { scroll-behavior: smooth; }
+.fade-up {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  will-change: transform, opacity;
+}
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style><style>
+html { scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
+.fade-up {
+  opacity: 0;
+  transform: translateY(15px);
+  animation: fadeUpAnim 0.8s ease-out forwards;
+}
+@keyframes fadeUpAnim {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* Задержки для секций (nth-of-type) */
+section:nth-of-type(1), header, footer { animation-delay: 0.1s; }
+section:nth-of-type(2) { animation-delay: 0.3s; }
+section:nth-of-type(3) { animation-delay: 0.5s; }
+section:nth-of-type(4) { animation-delay: 0.7s; }
+/* Убираем тяжёлые тени */
+.bb-book, .bb-benefit, .bb-partners .partner {
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05) !important;
+}
+</style></head>
+<body>
+<!-- Изолирующий контейнер -->
+<div id="bookaboom-isolated-container">
+<div class="glass-container">
+<div class="gradient-bar"></div>
+<!-- Шапка сайта -->
+<header class="header fade-up">
+<div class="logo">
+<img alt="Bookaboom Logo" decoding="async" loading="lazy" src="https://optim.tildacdn.com/tild3033-3061-4466-b939-653161613932/-/resize/720x/-/format/webp/__9_1.png.webp"/>
+</div>
+<button class="menu-toggle" id="bookaboom-menuToggle">
+<span></span>
+<span></span>
+<span></span>
+</button>
+<ul class="nav-menu" id="bookaboom-navMenu">
+<li><a href="#rec1315970551">Книги авторов</a></li>
+<li><a href="#rec1317033041">Дистрибуция</a></li>
+<li><a href="#rec1320062791">Вопросы и ответы</a></li>
+<li><a href="#rec1320227271">Контакты</a></li>
+</ul>
+<div class="contact-info">
+<p><span class="online-indicator"></span><b>+7 (499) 288-02-41</b></p>
+<p><span class="online-indicator"></span>info@bookaboom.ru</p>
+</div>
+<a class="author-btn" href="https://bookaboom.ru/auth/login">Кабинет автора</a>
+</header>
+<!-- Основной контент -->
+<section class="hero-section fade-up">
+<div class="hero-content">
+<h1>Напечатайте книгу без посредников и запустите продажи</h1>
+<!-- <p>Профессиональная печать, глобальная дистрибуция и полный контроль над вашим творчеством</p> -->
+</div>
+<div class="book-image">
+<img alt="Book Example" decoding="async" loading="lazy" src="https://optim.tildacdn.com/tild3065-6531-4430-b830-323033616331/-/resize/320x/-/format/webp/5f0b6de6-f43e-5bf8-9.jpeg.webp"/>
+</div>
+</section>
+<!-- Преимущества -->
+<section class="benefits fade-up">
+<div class="benefit-card">
+<div class="benefit-icon">
+<svg fill="none" height="32" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="32" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+<path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+<path d="M2 2l7.586 7.586"></path>
+<circle cx="11" cy="11" r="2"></circle>
+</svg>
+</div>
+<h3>Издательские инструменты для писателей</h3>
+<p>Профессиональные инструменты для создания, редактирования и публикации ваших произведений</p>
+</div>
+<div class="benefit-card">
+<div class="benefit-icon">
+<svg fill="none" height="32" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="32" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+</svg>
+</div>
+<h3>Печать книг без наценок посредников</h3>
+<p>Прямая печать без лишних надбавок, что делает процесс издания доступным для каждого автора</p>
+</div>
+<div class="benefit-card">
+<div class="benefit-icon">
+<svg fill="none" height="32" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="32" xmlns="http://www.w3.org/2000/svg">
+<path d="M3 3v16a2 2 0 0 0 2 2h16"></path>
+<polyline points="7,14 11,8 15,12 19,6"></polyline>
+</svg>
+</div>
+<h3>Более 50 прямых каналов дистрибуции</h3>
+<p>Широкая сеть распространения позволяет <span class="highlight">вашим книгам достигать читателей</span> по всему миру</p>
+</div>
+</section>
+</div>
+</div>
+</body>
+</html>
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Book-a-boom - Новинки</title>
+<style>
+        /* Стили секции новинок - изолированные */
+        .book-a-boom-section {
+            --primary-blue: #1f58ff;
+            --secondary-blue: #3a86ff;
+            --light-bg: #f8f9ff;
+            --dark-text: #1a1a2e;
+            --light-text: #ffffff;
+            --card-shadow: 0 10px 20px rgba(31, 88, 255, 0.15);
+            
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-bg);
+            padding: 40px 20px;
+            color: var(--dark-text);
+            margin: 30px 0;
+            border-radius: 15px;
+        }
+        
+        .book-a-boom-section * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .book-a-boom-section .section-title {
+            text-align: center;
+            margin: 0 0 30px 0;
+            font-size: 2.2rem;
+            color: var(--dark-text);
+            position: relative;
+        }
+        
+        .book-a-boom-section .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-blue), var(--secondary-blue));
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+        
+        .book-a-boom-section .books-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .book-a-boom-section .books-scroll-wrapper {
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            padding: 20px 0;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        .book-a-boom-section .books-scroll-wrapper::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .book-a-boom-section .books-grid {
+            display: flex;
+            gap: 25px;
+            width: max-content;
+        }
+        
+        .book-a-boom-section .book-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            width: 250px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .book-a-boom-section .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(31, 88, 255, 0.2);
+        }
+        
+        .book-a-boom-section .new-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: var(--light-text);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            z-index: 10;
+            box-shadow: 0 4px 10px rgba(31, 88, 255, 0.3);
+        }
+        
+        .book-a-boom-section .image-container {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            background: var(--light-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .book-a-boom-section .book-image {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        
+        .book-a-boom-section .book-info {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        
+        .book-a-boom-section .author-name {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .book-a-boom-section .book-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--dark-text);
+            line-height: 1.3;
+        }
+        
+        .book-a-boom-section .stores {
+            display: flex;
+            justify-content: space-between;
+            margin-top: auto;
+            padding-top: 15px;
+            align-items: flex-end;
+        }
+        
+        .book-a-boom-section .store-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48%;
+            padding: 10px;
+            border-radius: 8px;
+            background: #f5f7ff;
+            border: 1px solid #e0e5ff;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        
+        .book-a-boom-section .store-btn:hover {
+            background: #e8edff;
+            transform: translateY(-2px);
+        }
+        
+        .book-a-boom-section .store-logo {
+            height: 20px;
+            width: auto;
+            object-fit: contain;
+        }
+        
+        .book-a-boom-section .scroll-indicator {
+            text-align: center;
+            margin-top: 15px;
+            color: var(--primary-blue);
+            font-size: 0.9rem;
+        }
+        
+        /* Пагинация для десктопа */
+        .book-a-boom-section .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+            gap: 8px;
+            display: none; /* Скрыто по умолчанию */
+        }
+        
+        .book-a-boom-section .page-btn {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            border: 1px solid #e0e5ff;
+            background: white;
+            color: var(--dark-text);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .book-a-boom-section .page-btn:hover {
+            background: #f0f4ff;
+        }
+        
+        .book-a-boom-section .page-btn.active {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: white;
+            border-color: var(--primary-blue);
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 1024px) {
+            .book-a-boom-section .scroll-indicator {
+                display: block;
+            }
+            
+            .book-a-boom-section .book-card {
+                width: 220px;
+            }
+        }
+        
+        /* Десктопная версия с пагинацией */
+        @media (min-width: 1025px) {
+            .book-a-boom-section .books-scroll-wrapper {
+                overflow-x: visible;
+            }
+            
+            .book-a-boom-section .books-grid {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                width: 100%;
+            }
+            
+            .book-a-boom-section .pagination {
+                display: flex;
+            }
+            
+            .book-a-boom-section .scroll-indicator {
+                display: none;
+            }
+            
+            .book-a-boom-section .book-card {
+                width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- Секция новинок Book-a-boom -->
+<section class="book-a-boom-section fade-up">
+<h2 class="section-title">Книги авторов Book-a-boom</h2>
+<div class="books-container">
+<div class="books-scroll-wrapper" id="booksScroll">
+<div class="books-grid" id="booksGrid">
+<!-- Карточка 1 -->
+<div class="book-card">
+<div class="new-badge" style="background: red;">ХИТ-продаж</div>
+<div class="image-container">
+<img alt="Обложка книги" class="book-image" decoding="async" loading="lazy" src="https://optim.tildacdn.com/tild3862-6233-4530-a433-653239346135/-/resize/320x/-/format/webp/product_61.png.webp"/>
+</div>
+<div class="book-info">
+<p class="author-name">Комильфо Марина</p>
+<h3 class="book-title">Летайте по жизни бизнес классом</h3>
+<div class="stores">
+<button class="store-btn">
+<a href="https://www.wildberries.ru/catalog/217417324/detail.aspx" target="_blank">
+<img alt="Wildberries" class="store-logo" decoding="async" loading="lazy" src="https://optim.tildacdn.com/tild6637-3133-4163-a163-653831323431/-/resize/320x/-/format/webp/logo_wildberries_gra.png.webp"/>
+</a>
+</button>
+<button class="store-btn">
+<a href="https://www.ozon.ru/product/letayte-po-zhizni-biznes-klassom-prostoy-put-k-lyubvi-krasote-i-dostatku-marina-komilfo-2167902436/" target="_blank">
+<img alt="OZON" class="store-logo" decoding="async" loading="lazy" src="https://optim.tildacdn.com/tild3263-3066-4434-b534-646332326639/-/resize/320x/-/format/webp/ozon.png.webp"/>
+</a>
+</button>
+</div>
+</div>
+</div>
+<!-- Карточка 2 -->
+<div class="book-card">
+<div class="new-badge">НОВИНКА</div>
+<div class="image-container">
+<img alt="Обложка книги" class="book-image" decoding="async" loading="lazy" src="https://optim.tildacdn.com/tild6163-6334-4232-b661-653431356434/-/resize/320x/-/format/webp/product_62.png.webp"/>
+</div>
+<div class="book-info">
+<p class="author-name">Бортко В.В.</p>
+<h3 class="book-title">От Рюрика до Путина</h3>
+<div class="stores">
+<button class="store-btn">
+<a href="https://www.wildberries.ru/catalog/503196812/detail.aspx" target="_blank">
+<img alt="Wildberries" class="store-logo" decoding="async" loading="lazy" src="https://optim.tildacdn.com/tild6637-3133-4163-a163-653831323431/-/resize/320x/-/format/webp/logo_wildberries_gra.png.webp"/>
+</a>
+</button>
+<button class="store-btn">
+<a href="https://www.ozon.ru/product/ot-ryurika-do-putina-2023-2025-2749379690/?sh=49bMWE_hvQx" target="_blank">
+<img alt="OZON" class="store-logo" decoding="async" loading="lazy" src="https://optim.tildacdn.com/tild3263-3066-4434-b534-646332326639/-/resize/320x/-/format/webp/ozon.png.webp"/>
+</a>
+</button>
+</div>
+</div>
+</div>
+<!-- Карточка 3 -->
+<div class="book-card">
+<div class="image-container">
+<img alt="Обложка книги" class="book-image" decoding="async" loading="lazy" src="https://optim.tildacdn.com/tild3838-3138-4762-a132-653165343637/-/resize/320x/-/format/webp/product_63.png.webp"/>
+</div>
+<div class="book-info">
+<p class="author-name">Миран Шильке</p>
+<h3 class="book-title">Марк Мракович. Каникулы в Страхсильвании</h3>
+<div class="stores">
+<button class="store-btn">
+<a href="https://www.wildberries.ru/catalog/288800637/detail.aspx" target="_blank">
+<img alt="Wildberries" class="store-logo" decoding="async" loading="lazy" src="https://optim.tildacdn.com/tild6637-3133-4163-a163-653831323431/-/resize/320x/-/format/webp/logo_wildberries_gra.png.webp"/>
+</a>
+</button>
+<button class="store-btn">
+<a href="https://www.ozon.ru/product/mark-mrakovich-kanikuly-v-strahsilvanii-2477622214/?at=jYtZ8jky2CGQgXW6HGBVB6HE27nP6FQr9DL2CJqlBk5" target="_blank">
+<img alt="OZON" class="store-logo" decoding="async" loading="lazy" src="https://optim.tildacdn.com/tild3263-3066-4434-b534-646332326639/-/resize/320x/-/format/webp/ozon.png.webp"/>
+</a>
+</button>
+</div>
+</div>
+</div>
+<!-- Карточка 4 -->
+<div class="book-card">
+<div class="image-container">
+<img alt="Обложка книги" class="book-image" decoding="async" loading="lazy" src="https://optim.tildacdn.com/tild3835-3430-4866-a330-666462353366/-/resize/320x/-/format/webp/product_64.png.webp"/>
+</div>
+<div class="book-info">
+<p class="author-name">Екатерина Дубицкая</p>
+<h3 class="book-title">Кремнистый путь</h3>
+<div class="stores">
+<button class="store-btn">
+<a href="https://www.wildberries.ru/catalog/266212024/detail.aspx" target="_blank">
+<img alt="Wildberries" class="store-logo" decoding="async" loading="lazy" src="https://optim.tildacdn.com/tild6637-3133-4163-a163-653831323431/-/resize/320x/-/format/webp/logo_wildberries_gra.png.webp"/>
+</a>
+</button>
+<button class="store-btn">
+<a href="https://www.ozon.ru/product/kremnistyy-put-rasskazy-o-zhizni-sergeya-yakovlevicha-lemesheva-dubitskaya-e-2336120573/?at=w0tgKLXR7sEP2VXuz4l1E4hAj1WgDHkNq1PpF4AQAN0" target="_blank">
+<img alt="OZON" class="store-logo" decoding="async" loading="lazy" src="https://optim.tildacdn.com/tild3263-3066-4434-b534-646332326639/-/resize/320x/-/format/webp/ozon.png.webp"/>
+</a>
+</button>
+</div>
+</div>
+</div>
+<!-- Карточка 5 -->
+<div class="book-card">
+<div class="image-container">
+<img alt="Обложка книги" class="book-image" decoding="async" loading="lazy" src="https://optim.tildacdn.com/tild6265-6137-4230-b633-666334336637/-/resize/320x/-/format/webp/product_66.png.webp"/>
+</div>
+<div class="book-info">
+<p class="author-name">Владимир Мадорский</p>
+<h3 class="book-title">Практическая психотерапия шизофрении</h3>
+<div class="stores">
+<button class="store-btn">
+<a href="https://www.wildberries.ru/catalog/208896909/detail.aspx" target="_blank">
+<img alt="Wildberries" class="store-logo" decoding="async" loading="lazy" src="https://optim.tildacdn.com/tild6637-3133-4163-a163-653831323431/-/resize/320x/-/format/webp/logo_wildberries_gra.png.webp"/>
+</a>
+</button>
+<button class="store-btn">
+<a href="https://www.ozon.ru/product/kniga-book-a-boom-prakticheskaya-psihoterapiya-shizofrenii-madorskiy-v-v-2024-1858350642/?oos_search=false" target="_blank">
+<img alt="OZON" class="store-logo" decoding="async" loading="lazy" src="https://optim.tildacdn.com/tild3263-3066-4434-b534-646332326639/-/resize/320x/-/format/webp/ozon.png.webp"/>
+</a>
+</button>
+</div>
+</div>
+</div>
+<!-- Карточка 6 -->
+<div class="book-card">
+<div class="image-container">
+<img alt="Обложка книги" class="book-image" decoding="async" loading="lazy" src="https://optim.tildacdn.com/tild3533-3865-4133-a633-343737613838/-/resize/320x/-/format/webp/product_67.png.webp"/>
+</div>
+<div class="book-info">
+<p class="author-name">Лена Миллер</p>
+<h3 class="book-title">Адамово яблоко</h3>
+<div class="stores">
+<button class="store-btn">
+<a href="https://www.wildberries.ru/catalog/323081595/detail.aspx" target="_blank">
+<img alt="Wildberries" class="store-logo" decoding="async" loading="lazy" src="https://optim.tildacdn.com/tild6637-3133-4163-a163-653831323431/-/resize/320x/-/format/webp/logo_wildberries_gra.png.webp"/>
+</a>
+</button>
+<button class="store-btn">
+<a href="https://www.ozon.ru/product/adamovo-yabloko-lena-miller-elektronnaya-kniga-1977485889/" target="_blank">
+<img alt="OZON" class="store-logo" decoding="async" loading="lazy" src="https://optim.tildacdn.com/tild3263-3066-4434-b534-646332326639/-/resize/320x/-/format/webp/ozon.png.webp"/>
+</a>
+</button>
+</div>
+</div>
+</div>
+<!-- Карточка 7 -->
+<div class="book-card">
+<div class="image-container">
+<img alt="Обложка книги" class="book-image" decoding="async" loading="lazy" src="https://optim.tildacdn.com/tild6365-3164-4738-a338-633530656333/-/resize/320x/-/format/webp/product_68.png.webp"/>
+</div>
+<div class="book-info">
+<p class="author-name">Макс Ульман</p>
+<h3 class="book-title">Отель "Сосна"</h3>
+<div class="stores">
+<button class="store-btn">
+<a href="https://www.wildberries.ru/catalog/484702541/detail.aspx" target="_blank">
+<img alt="Wildberries" class="store-logo" decoding="async" loading="lazy" src="https://optim.tildacdn.com/tild6637-3133-4163-a163-653831323431/-/resize/320x/-/format/webp/logo_wildberries_gra.png.webp"/>
+</a>
+</button>
+<button class="store-btn">
+<a href="https://www.ozon.ru/product/otel-sosna-2667102949/" target="_blank">
+<img alt="OZON" class="store-logo" decoding="async" loading="lazy" src="https://optim.tildacdn.com/tild3263-3066-4434-b534-646332326639/-/resize/320x/-/format/webp/ozon.png.webp"/>
+</a>
+</button>
+</div>
+</div>
+</div>
+<!-- Карточка 8 -->
+<div class="book-card">
+<div class="image-container">
+<img alt="Обложка книги" class="book-image" decoding="async" loading="lazy" src="https://optim.tildacdn.com/tild6663-3937-4061-b332-643864373139/-/resize/320x/-/format/webp/product_69.png.webp"/>
+</div>
+<div class="book-info">
+<p class="author-name">Таня Рен</p>
+<h3 class="book-title">Трехглавый змей</h3>
+<div class="stores">
+<button class="store-btn">
+<a href="https://www.wildberries.ru/catalog/522849822/detail.aspx" target="_blank">
+<img alt="Wildberries" class="store-logo" decoding="async" loading="lazy" src="https://optim.tildacdn.com/tild6637-3133-4163-a163-653831323431/-/resize/320x/-/format/webp/logo_wildberries_gra.png.webp"/>
+</a>
+</button>
+<button class="store-btn">
+<a href="https://www.ozon.ru/product/trehglavyy-zmey-2834541490/?utm_medium=organic&amp;utm_source=yandex_serp_products" target="_blank">
+<img alt="OZON" class="store-logo" decoding="async" loading="lazy" src="https://optim.tildacdn.com/tild3263-3066-4434-b534-646332326639/-/resize/320x/-/format/webp/ozon.png.webp"/>
+</a>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="scroll-indicator">← Проведите в сторону, чтобы увидеть больше →</div>
+<div class="pagination" id="pagination">
+<!-- Пагинация будет создана через JavaScript -->
+</div>
+</div>
+</section>
+</body>
+</html>
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Партнеры - Дистрибуция</title>
+<style>
+        .partners-section {
+            font-family: 'Arial', sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            background-color: #f8f9fa;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+        
+        .partners-section h2 {
+            text-align: center;
+            color: #1f58ff;
+            margin-bottom: 20px;
+            font-size: 32px;
+            font-weight: 600;
+        }
+        
+        .partners-subtitle {
+            text-align: center;
+            color: #4a5568;
+            font-size: 18px;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            padding: 15px 20px;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+        
+        .partners-subtitle:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #1f58ff, #4a90e2);
+            border-radius: 0 0 4px 4px;
+        }
+        
+        .highlight {
+            color: #1f58ff;
+            font-weight: 600;
+        }
+        
+        .partners-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .partner-item {
+            width: calc(20% - 30px);
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            padding: 15px;
+            filter: grayscale(100%);
+            opacity: 0.85;
+        }
+        
+        .partner-item:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(58, 134, 255, 0.2);
+        }
+        
+        .partner-item img {
+            max-width: 80%;
+            max-height: 70px;
+            object-fit: contain;
+        }
+        
+        /* Стили для кнопки */
+        .launch-button-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .launch-sales-button {
+            position: relative;
+            display: inline-block;
+            padding: 16px 40px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #fff !important;
+            background: linear-gradient(45deg, #1f58ff, #4a90e2);
+            border: none;
+            border-radius: 50px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(31, 88, 255, 0.4);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            z-index: 1;
+            
+        }
+        
+        .launch-sales-button:before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to bottom,
+                rgba(255, 255, 255, 0.3),
+                rgba(255, 255, 255, 0.1) 30%,
+                transparent
+            );
+            transform: rotate(30deg);
+            transition: transform 0.7s;
+            z-index: -1;
+        }
+        
+        .launch-sales-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(31, 88, 255, 0.5);
+        }
+        
+        .launch-sales-button:hover:before {
+            transform: rotate(30deg) translate(10%, 30%);
+        }
+        
+        .launch-sales-button:active {
+            transform: translateY(1px);
+            box-shadow: 0 4px 15px rgba(31, 88, 255, 0.4);
+        }
+        
+        /* Адаптивность для мобильных устройств */
+        @media (max-width: 992px) {
+            .partner-item {
+                width: calc(25% - 30px);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .partner-item {
+                width: calc(33.333% - 30px);
+            }
+            
+            .partners-subtitle {
+                font-size: 16px;
+                padding: 12px 15px;
+            }
+            
+            .launch-sales-button {
+                padding: 14px 32px;
+                font-size: 16px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .partner-item {
+                width: calc(45% - 30px);
+            }
+            
+            .partners-subtitle {
+                font-size: 15px;
+                line-height: 1.5;
+            }
+            
+            .launch-sales-button {
+                padding: 12px 28px;
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+<section class="partners-section fade-up">
+<h2>Дистрибуция вашей книги</h2>
+<div class="partners-subtitle">
+            Представим ваше готовое произведение <span class="highlight">широкому кругу читателей</span> в книготорговых сетях и маркетплейсах России.
+            С каждого проданного экземпляра выплатим доход, <span class="highlight">размер которого вы определяете самостоятельно!</span>
+</div>
+<div class="partners-grid">
+<!-- Партнер 1 -->
+<div class="partner-item">
+<img alt="Wildberries" decoding="async" loading="lazy" src="https://optim.tildacdn.com/tild3237-3432-4762-a632-323264356334/-/resize/320x/-/format/webp/Wildberries-logo.png.webp"/>
+</div>
+<!-- Партнер 2 -->
+<div class="partner-item">
+<img alt="Ozon" decoding="async" loading="lazy" src="https://optim.tildacdn.com/tild3139-3035-4130-b736-353837353035/-/resize/320x/-/format/webp/Rocket_1.png.webp"/>
+</div>
+<!-- Партнер 3 -->
+<div class="partner-item">
+<img alt="Читай-город" decoding="async" loading="lazy" src="https://optim.tildacdn.com/tild3135-3465-4861-b531-373230353463/-/resize/320x/-/format/webp/1681532406_papik-pro.png.webp"/>
+</div>
+<!-- Партнер 4 -->
+<div class="partner-item">
+<img alt="Москва" decoding="async" loading="lazy" src="https://optim.tildacdn.com/tild3366-3536-4232-a435-643761303965/-/resize/320x/-/format/webp/a55f3a19-f456-47e2-a.jpg.webp"/>
+</div>
+<!-- Партнер 5 -->
+<div class="partner-item">
+<img alt="МДК" decoding="async" loading="lazy" src="https://optim.tildacdn.com/tild3831-3562-4264-a364-636134313934/-/resize/320x/-/format/webp/dom_knigi.png.webp"/>
+</div>
+<!-- Партнер 6 -->
+<div class="partner-item">
+<img alt="Буквоед" decoding="async" loading="lazy" src="https://optim.tildacdn.com/tild6163-6565-4539-a362-386262303433/-/resize/320x/-/format/webp/57f14b8a-7366-4267-a.jpg.webp"/>
+</div>
+<!-- Партнер 7 -->
+<div class="partner-item">
+<img alt="Яндекс маркет" decoding="async" loading="lazy" src="https://optim.tildacdn.com/tild6237-3830-4165-b464-323733356235/-/resize/320x/-/format/webp/ya.png.webp"/>
+</div>
+<!-- Партнер 8 -->
+<div class="partner-item">
+<img alt="Сбер мегамаркет" decoding="async" loading="lazy" src="https://optim.tildacdn.com/tild3464-6438-4937-a536-633566643161/-/resize/320x/-/format/webp/2485ba961558364e0b06.png.webp"/>
+</div>
+<!-- Партнер 9 -->
+<div class="partner-item">
+<img alt="Беру" decoding="async" loading="lazy" src="https://optim.tildacdn.com/tild3265-3663-4564-a531-616239636635/-/resize/320x/-/format/webp/beru.png.webp"/>
+</div>
+<!-- Партнер 10 -->
+<div class="partner-item">
+<img alt="Литрес" decoding="async" loading="lazy" src="https://optim.tildacdn.com/tild3263-6336-4465-b133-333335353738/-/resize/320x/-/format/webp/logo.jpg.webp"/>
+</div>
+<!-- Партнер 11 -->
+<div class="partner-item">
+<img alt="БиблиоГлобус" decoding="async" loading="lazy" src="https://optim.tildacdn.com/tild3938-3737-4838-a532-366163326661/-/resize/320x/-/format/webp/logo-biblioglobus.jpeg.webp"/>
+</div>
+<!-- Партнер 12 -->
+<div class="partner-item">
+<img alt="MyShop" decoding="async" loading="lazy" src="https://optim.tildacdn.com/tild6164-6234-4634-a533-656136366438/-/resize/320x/-/format/webp/11_1.png.webp"/>
+</div>
+</div>
+<!-- Кнопка "Запустить продажи" -->
+<div class="launch-button-container">
+<a class="launch-sales-button" href="https://bookaboom.ru/auth/login">Запустить продажи</a>
+</div>
+</section>
+</body>
+</html>
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Партнеры - Дистрибуция</title>
+<style>
+        .partners-section {
+            font-family: 'Arial', sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            background-color: #f8f9fa;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+        
+        .partners-section h2 {
+            text-align: center;
+            color: #1f58ff;
+            margin-bottom: 20px;
+            font-size: 32px;
+            font-weight: 600;
+        }
+        
+        .partners-subtitle {
+            text-align: center;
+            color: #4a5568;
+            font-size: 18px;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            padding: 15px 20px;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+        
+        .partners-subtitle:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #1f58ff, #4a90e2);
+            border-radius: 0 0 4px 4px;
+        }
+        
+        .highlight {
+            color: #1f58ff;
+            font-weight: 600;
+        }
+        
+        .partners-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .partner-item {
+            width: calc(20% - 30px);
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            padding: 15px;
+            filter: grayscale(100%);
+            opacity: 0.85;
+        }
+        
+        .partner-item:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(58, 134, 255, 0.2);
+        }
+        
+        .partner-item img {
+            max-width: 80%;
+            max-height: 70px;
+            object-fit: contain;
+        }
+        
+        /* Стили для кнопки */
+        .launch-button-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .launch-sales-button {
+            position: relative;
+            display: inline-block;
+            padding: 16px 40px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #fff !important;
+            background: linear-gradient(45deg, #1f58ff, #4a90e2);
+            border: none;
+            border-radius: 50px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(31, 88, 255, 0.4);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            z-index: 1;
+            
+        }
+        
+        .launch-sales-button:before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to bottom,
+                rgba(255, 255, 255, 0.3),
+                rgba(255, 255, 255, 0.1) 30%,
+                transparent
+            );
+            transform: rotate(30deg);
+            transition: transform 0.7s;
+            z-index: -1;
+        }
+        
+        .launch-sales-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(31, 88, 255, 0.5);
+        }
+        
+        .launch-sales-button:hover:before {
+            transform: rotate(30deg) translate(10%, 30%);
+        }
+        
+        .launch-sales-button:active {
+            transform: translateY(1px);
+            box-shadow: 0 4px 15px rgba(31, 88, 255, 0.4);
+        }
+        
+        /* Адаптивность для мобильных устройств */
+        @media (max-width: 992px) {
+            .partner-item {
+                width: calc(25% - 30px);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .partner-item {
+                width: calc(33.333% - 30px);
+            }
+            
+            .partners-subtitle {
+                font-size: 16px;
+                padding: 12px 15px;
+            }
+            
+            .launch-sales-button {
+                padding: 14px 32px;
+                font-size: 16px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .partner-item {
+                width: calc(45% - 30px);
+            }
+            
+            .partners-subtitle {
+                font-size: 15px;
+                line-height: 1.5;
+            }
+            
+            .launch-sales-button {
+                padding: 12px 28px;
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+</body>
+</html>
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bookaboom FAQ</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        /* Изолируем стили с помощью контейнера */
+        .bookaboom-faq-isolated {
+            --bb-primary-blue: #1f58ff;
+            --bb-secondary-blue: #3a86ff;
+            --bb-light-blue: rgba(58, 134, 255, 0.1);
+            --bb-glass-bg: rgba(255, 255, 255, 0.9);
+            --bb-glass-border: rgba(255, 255, 255, 0.2);
+            --bb-text-dark: #333;
+            --bb-text-light: #fff;
+            --bb-transition-speed: 0.4s;
+            
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            margin: 0;
+            box-sizing: border-box;
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            /* margin-bottom: 30px;*/
+
+        }
+
+        /* Фоновые декоративные элементы */
+        .bb-bg-element {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--bb-primary-blue), var(--bb-secondary-blue));
+            opacity: 0.05;
+            z-index: 0;
+        }
+
+        .bb-bg-element-1 {
+            width: 300px;
+            height: 300px;
+            top: -150px;
+            left: -150px;
+        }
+
+        .bb-bg-element-2 {
+            width: 200px;
+            height: 200px;
+            bottom: -100px;
+            right: -100px;
+        }
+
+        .bb-bg-element-3 {
+            width: 150px;
+            height: 150px;
+            top: 50%;
+            left: 10%;
+        }
+
+        .bb-bg-element-4 {
+            width: 100px;
+            height: 100px;
+            bottom: 20%;
+            right: 15%;
+        }
+
+        .bb-bg-pattern {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(31, 88, 255, 0.03) 2px, transparent 2px),
+                radial-gradient(circle at 75% 75%, rgba(31, 88, 255, 0.03) 2px, transparent 2px);
+            background-size: 40px 40px;
+            z-index: 0;
+        }
+
+        .bb-faq-wrapper {
+            width: 100%;
+            max-width: 1000px;
+            background: var(--bb-glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 20px;
+            border: 1px solid var(--bb-glass-border);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            padding: 30px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: bb-fadeIn 0.8s ease forwards;
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes bb-fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .bb-gradient-header {
+            height: 8px;
+            background: linear-gradient(90deg, var(--bb-primary-blue), var(--bb-secondary-blue));
+            background-size: 200% 100%;
+            animation: bb-gradientFlow 3s ease infinite;
+            border-radius: 4px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .bb-gradient-header::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+            animation: bb-shine 2s infinite;
+        }
+
+        @keyframes bb-gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes bb-shine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .bb-faq-title {
+            color: var(--bb-text-dark);
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .bb-faq-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--bb-primary-blue), var(--bb-secondary-blue));
+            border-radius: 2px;
+        }
+
+        .bb-faq-item {
+            margin-bottom: 20px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: bb-fadeIn 0.6s ease forwards;
+            background: rgba(255, 255, 255, 0.7);
+            transition: all var(--bb-transition-speed) ease;
+            border: 1px solid rgba(31, 88, 255, 0.1);
+            position: relative;
+            z-index: 1;
+        }
+
+        .bb-faq-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(31, 88, 255, 0.15);
+        }
+
+        .bb-faq-item:nth-child(2) { animation-delay: 0.1s; }
+        .bb-faq-item:nth-child(3) { animation-delay: 0.2s; }
+        .bb-faq-item:nth-child(4) { animation-delay: 0.3s; }
+        .bb-faq-item:nth-child(5) { animation-delay: 0.4s; }
+        .bb-faq-item:nth-child(6) { animation-delay: 0.5s; }
+        .bb-faq-item:nth-child(7) { animation-delay: 0.6s; }
+
+        .bb-faq-question {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--bb-text-dark);
+            transition: all var(--bb-transition-speed) ease;
+            position: relative;
+        }
+
+        .bb-faq-question:hover {
+            background: rgba(58, 134, 255, 0.05);
+        }
+
+        .bb-faq-question::after {
+            content: '+';
+            font-size: 1.5rem;
+            transition: transform var(--bb-transition-speed) ease;
+            color: var(--bb-primary-blue);
+        }
+
+        .bb-faq-answer {
+            background: rgba(255, 255, 255, 0.5);
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: all var(--bb-transition-speed) ease;
+            line-height: 1.6;
+            color: var(--bb-text-dark);
+        }
+
+        .bb-faq-answer-content {
+            padding: 20px;
+        }
+
+        .bb-faq-item.active {
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .bb-faq-item.active .bb-faq-question {
+            background: rgba(31, 88, 255, 0.1);
+        }
+
+        .bb-faq-item.active .bb-faq-question::after {
+            content: '-';
+            transform: rotate(180deg);
+        }
+
+        .bb-faq-item.active .bb-faq-answer {
+            max-height: 500px;
+        }
+
+        .bb-faq-list {
+            padding-left: 20px;
+            margin: 15px 0;
+        }
+
+        .bb-faq-list li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 10px;
+            list-style-type: none !important;
+        }
+
+        .bb-faq-list li::before {
+            content: '•';
+            color: var(--bb-primary-blue);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+            font-size: 1.2em;
+        }
+
+        .bb-highlight {
+            color: var(--bb-primary-blue);
+            font-weight: 600;
+        }
+
+        .bb-floating-books {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .bb-floating-book {
+            position: absolute;
+            font-size: 24px;
+            color: rgba(31, 88, 255, 0.15);
+            animation: bb-floating 15s infinite ease-in-out;
+            z-index: 0;
+        }
+
+        @keyframes bb-floating {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(10px, 10px) rotate(5deg);
+            }
+            50% {
+                transform: translate(0, 20px) rotate(0deg);
+            }
+            75% {
+                transform: translate(-10px, 10px) rotate(-5deg);
+            }
+        }
+
+        /* Адаптивность */
+        @media (max-width: 1200px) {
+            .bb-faq-wrapper {
+                max-width: 800px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .bb-faq-wrapper {
+                max-width: 700px;
+            }
+            
+            .bb-faq-title {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .bb-faq-wrapper {
+                padding: 20px;
+                border-radius: 15px;
+            }
+            
+            .bb-faq-title {
+                font-size: 1.8rem;
+                margin-bottom: 20px;
+            }
+            
+            .bb-faq-question {
+                padding: 16px;
+                font-size: 0.95rem;
+            }
+            
+            .bb-faq-answer-content {
+                padding: 16px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .bookaboom-faq-isolated {
+                padding: 15px;
+            }
+            
+            .bb-faq-wrapper {
+                padding: 15px;
+            }
+            
+            .bb-faq-title {
+                font-size: 1.6rem;
+            }
+            
+            .bb-faq-question {
+                padding: 14px;
+            }
+            
+            .bb-faq-answer-content {
+                padding: 14px;
+                font-size: 0.9rem;
+            }
+            
+            .bb-bg-element {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="bookaboom-faq-isolated">
+<!-- Фоновые декоративные элементы -->
+<div class="bb-bg-pattern"></div>
+<div class="bb-bg-element bb-bg-element-1"></div>
+<div class="bb-bg-element bb-bg-element-2"></div>
+<div class="bb-bg-element bb-bg-element-3"></div>
+<div class="bb-bg-element bb-bg-element-4"></div>
+<div class="bb-faq-wrapper">
+<div class="bb-floating-books">
+<div class="bb-floating-book" style="top: 10%; left: 5%; animation-delay: 0s;"><i class="fas fa-book"></i></div>
+<div class="bb-floating-book" style="top: 20%; right: 7%; animation-delay: 2s;"><i class="fas fa-book-open"></i></div>
+<div class="bb-floating-book" style="top: 70%; left: 8%; animation-delay: 4s;"><i class="fas fa-book"></i></div>
+<div class="bb-floating-book" style="top: 40%; right: 10%; animation-delay: 6s;"><i class="fas fa-book-open"></i></div>
+</div>
+<div class="bb-gradient-header"></div>
+<h1 class="bb-faq-title">Часто задаваемые вопросы</h1>
+<div class="bb-faq-items">
+<div class="bb-faq-item">
+<div class="bb-faq-question">Какие книги можно издать в Book-a-boom? Моя книга подойдет?</div>
+<div class="bb-faq-answer">
+<div class="bb-faq-answer-content">
+                            Мы <span class="bb-highlight">издаём книги любого объёма и жанра</span>, если они не являются плагиатом и не нарушают законы РФ. Для этого предусмотрена модерация: наши специалисты внимательно прочитают и проверят вашу книгу на соблюдение всех норм. Мы оставляем за собой право отказать в предоставлении услуг, если произведение не соответствует действующим законам РФ.
+                        </div>
+</div>
+</div>
+<div class="bb-faq-item">
+<div class="bb-faq-question">В каких форматах можно будет напечатать мою книгу?</div>
+<div class="bb-faq-answer">
+<div class="bb-faq-answer-content">
+                            Бумажную книгу можно напечатать в четырех форматах:
+                            <ul class="bb-faq-list">
+<li>130×200 мм — для словарей, сборников стихов, ежедневников.</li>
+<li>148×210 мм — для прозы, методической и научной литературы. Это <span class="bb-highlight">самый популярный формат</span> книг в стране.</li>
+<li>165×235 мм — для научных трудов, монографий и статей, удобен для иллюстраций и таблиц</li>
+<li>205×290 мм — для альбомов, каталогов и детских книг, вмещает крупные изображения</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="bb-faq-item">
+<div class="bb-faq-question">Можно ли напечатать тираж для себя?</div>
+<div class="bb-faq-answer">
+<div class="bb-faq-answer-content">
+                            Да, вы можете напечатать тираж <span class="bb-highlight">(от 30 экземпляров)</span> для себя и заказать его доставку.
+                        </div>
+</div>
+</div>
+<div class="bb-faq-item">
+<div class="bb-faq-question">Как именно Book-a-boom будет продавать мою книгу?</div>
+<div class="bb-faq-answer">
+<div class="bb-faq-answer-content">
+                            Мы печатаем тираж и доставляем его в магазины наших партнёров. Они продают книгу, а мы ведем учёт, перечисляя вознаграждение с каждой продажи на ваш баланс.
+                        </div>
+</div>
+</div>
+<div class="bb-faq-item">
+<div class="bb-faq-question">Я смогу увидеть статистику продаж своей книги?</div>
+<div class="bb-faq-answer">
+<div class="bb-faq-answer-content">
+                            Да! На платформе вам доступна <span class="bb-highlight">полноценная статистика продаж</span> за любой период времени. Вы увидите, сколько экземпляров книги было продано за день/неделю/месяц/год.
+                        </div>
+</div>
+</div>
+<div class="bb-faq-item">
+<div class="bb-faq-question">Когда я смогу получить и вывести вознаграждение?</div>
+<div class="bb-faq-answer">
+<div class="bb-faq-answer-content">
+                            Вознаграждение начисляется на баланс сразу в день продажи книги. Полная сумма всех начислений отображается 26 числа каждого следующего месяца в 00:00 часов. То есть, если книга продавалась, например, в августе, то точную сумму вознаграждения вы узнаете в сентябре, когда мы соберём данные о продажах на всех площадках.<br/><br/>
+                           Вы можете <span class="bb-highlight">вывести деньги на карту вашего банка в любой момент</span>. Единственное ограничение — вывод доступен от 1 000 ₽.
+                        </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Современный футер</title>
+<style>
+        /* Изолированные стили для футера с уникальными классами */
+        .bb-footer {
+            --bb-primary-color: #4a4af0;
+            --bb-secondary-color: #ff69b4;
+            --bb-accent-color: #4af0b5;
+            --bb-dark-bg: #1a1a1a;
+            --bb-light-bg: #2d2d2d;
+            --bb-text-color: #fff;
+            --bb-shadow-color: rgba(0, 0, 0, 0.2);
+        }
+        
+        .bb-footer * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .bb-footer {
+            background: linear-gradient(135deg, var(--bb-dark-bg) 0%, var(--bb-light-bg) 100%);
+            color: var(--bb-text-color);
+            padding: 3rem 2rem 1.5rem;
+           /* border-top-left-radius: 30px;
+            border-top-right-radius: 30px;*/
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+        }
+        
+        .bb-footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 70%, rgba(74, 74, 240, 0.15) 0%, transparent 20%),
+                radial-gradient(circle at 80% 20%, rgba(255, 105, 180, 0.15) 0%, transparent 20%),
+                radial-gradient(circle at 40% 40%, rgba(74, 240, 181, 0.1) 0%, transparent 20%);
+            z-index: 1;
+        }
+        
+        .bb-footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .bb-footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 2rem;
+            padding: 0 15px;
+        }
+        
+        .bb-logo-container {
+            margin-bottom: 1.5rem;
+        }
+        
+        .bb-logo {
+            height: 150px;
+            filter: brightness(0) invert(1);
+            transition: transform 0.3s ease;
+        }
+        
+        .bb-logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .bb-footer-text {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+        
+        .bb-contact-info {
+            margin-bottom: 1rem;
+        }
+        
+        .bb-contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.8rem;
+            transition: all 0.3s ease;
+            padding: 10px 15px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .bb-contact-item:hover {
+            background: rgba(74, 74, 240, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px var(--bb-shadow-color);
+        }
+        
+        .bb-contact-icon {
+            margin-right: 10px;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .bb-contact-icon svg {
+            width: 100%;
+            height: 100%;
+            fill: var(--bb-text-color);
+        }
+        
+        .bb-contact-link {
+            color: var(--bb-text-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .bb-contact-item:hover .bb-contact-link {
+            color: var(--bb-primary-color);
+        }
+        
+        .bb-contact-text {
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
+        
+        .bb-footer-heading {
+            font-size: 1.2rem;
+            margin-bottom: 1.2rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .bb-footer-heading::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            border-radius: 3px;
+        }
+        
+        .bb-footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            z-index: 2;
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+        
+        .bb-animated-bg {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--bb-primary-color), var(--bb-secondary-color), var(--bb-accent-color));
+            opacity: 0.1;
+            animation: bb-move 15s infinite alternate;
+            z-index: 1;
+        }
+        
+        .bb-bg-1 {
+            width: 200px;
+            height: 200px;
+            top: -50px;
+            left: -50px;
+            animation-delay: 0s;
+        }
+        
+        .bb-bg-2 {
+            width: 150px;
+            height: 150px;
+            bottom: 50px;
+            right: 100px;
+            animation-delay: -5s;
+        }
+        
+        .bb-bg-3 {
+            width: 100px;
+            height: 100px;
+            top: 100px;
+            right: -30px;
+            animation-delay: -10s;
+        }
+        
+        @keyframes bb-move {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+            50% {
+                transform: translate(50px, 50px) scale(1.2);
+            }
+            100% {
+                transform: translate(-30px, -30px) scale(0.8);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .bb-footer-content {
+                flex-direction: column;
+            }
+            
+            .bb-footer-section {
+                margin-bottom: 2.5rem;
+                text-align: center;
+            }
+            
+            .bb-contact-item {
+                justify-content: flex-start;
+                text-align: left;
+                flex-direction: row;
+            }
+            
+            .bb-logo {
+                height: 120px;
+            }
+            
+            .bb-contact-info {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .bb-footer {
+                padding: 2rem 1rem 1rem;
+            }
+            
+            .bb-contact-item {
+                padding: 8px 12px;
+                flex-direction: row;
+                text-align: left;
+                width: 100%;
+                max-width: 100%;
+            }
+            
+            .bb-contact-icon {
+                margin-right: 10px;
+                margin-bottom: 0;
+            }
+            
+            .bb-contact-text {
+                flex: 1;
+                min-width: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+<footer class="bb-footer fade-up">
+<!-- Анимированные фоновые элементы -->
+<div class="bb-animated-bg bb-bg-1"></div>
+<div class="bb-animated-bg bb-bg-2"></div>
+<div class="bb-animated-bg bb-bg-3"></div>
+<div class="bb-footer-content">
+<div class="bb-footer-section">
+<div class="bb-logo-container">
+<img alt="Логотип" class="bb-logo" decoding="async" loading="lazy" src="https://optim.tildacdn.com/tild3634-3637-4936-b662-393632353462/-/resize/720x/-/format/webp/logo_bb_6_page-0001-.png.webp"/>
+</div>
+<p class="bb-footer-text">Современные решения для авторов. Мы создаем уникальные проекты, которые помогают нашим клиентам достигать успеха.</p>
+</div>
+<div class="bb-footer-section">
+<h3 class="bb-footer-heading">Контакты</h3>
+<div class="bb-contact-info">
+<div class="bb-contact-item">
+<span class="bb-contact-icon">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8l8 5 8-5v10zm-8-7L4 6h16l-8 5z"></path>
+</svg>
+</span>
+<span class="bb-contact-text">
+<a class="bb-contact-link" href="mailto:info@bookaboom.ru" style="color: white;">info@bookaboom.ru</a>
+</span>
+</div>
+<div class="bb-contact-item">
+<span class="bb-contact-icon">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"></path>
+</svg>
+</span>
+<span class="bb-contact-text">
+<a class="bb-contact-link" href="tel:+74992880241">+7 (499) 288-02-41</a>
+</span>
+</div>
+<div class="bb-contact-item">
+<span class="bb-contact-icon">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"></path>
+</svg>
+</span>
+<span class="bb-contact-text">Москва, 143910, Московская область, г.о. Балашиха, г. Балашиха, ул. Заречная, д.4А</span>
+</div>
+</div>
+</div>
+<div class="bb-footer-section">
+<h3 class="bb-footer-heading">Реквизиты</h3>
+<div class="bb-contact-info">
+<div class="bb-contact-item">
+<span class="bb-contact-icon">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"></path>
+</svg>
+</span>
+<span class="bb-contact-text">ИНН: 5001151749</span>
+</div>
+<div class="bb-contact-item">
+<span class="bb-contact-icon">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"></path>
+</svg>
+</span>
+<span class="bb-contact-text">ОГРН: 1235000033674</span>
+</div>
+</div>
+</div>
+</div>
+<div class="bb-footer-bottom">
+<p>© 2025 ООО «БУКАБУМ». Все права защищены.</p>
+</div>
+</footer>
+</body>
+</html>
